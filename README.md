@@ -13,6 +13,8 @@
 | `scripts/` | `gate.mjs` (локальный гейт), `sdk.mjs`, `llvm.mjs`, `build.mjs`, `setup.mjs`, `gate.test.mjs` |
 | `docs/quality/gates.md` | карта шагов гейта |
 | `docs/device/openosc-install.md` | пошаговая установка OpenOSC v0.24.8 на прибор через Recovery |
+| `docs/device/openosc-dmm.md` | практический гайд по мультиметру OpenOSC: клавиши, щупы, схемы, плагин `SHUNT` |
+| `docs/device/openosc-dmm.html` | иллюстрированная HTML-версия гайда со схемами и калькулятором шунта |
 | `dist/` | собранные `.OPL` (в git не идут) |
 | `.local/` | релизы для прибора, бэкапы юнита, черновики (в git не идут) |
 

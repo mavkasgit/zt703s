@@ -43,6 +43,7 @@
 - [ ] **Settings → Device → About** показывает OpenOSC **0.24.8**.
 - [ ] **Settings → Plugins** один раз открыть, чтобы создалась папка `/openosc/PLUGINS`.
 - [ ] Плагин `SHUNT.OPL` **не кладём** на прибор на этом этапе; позже — скопировать в `/openosc/PLUGINS/`, выбрать в **Settings → Plugins → File**, нажать **Enable** и подтвердить; вход — режим DC V, известное напряжение на шунте даёт ожидаемый ток.
+- [ ] Дальше — [`openosc-dmm.md`](openosc-dmm.md) / [`openosc-dmm.html`](openosc-dmm.html): клавиши DMM, подключение щупов, схемы измерений и плагин `SHUNT`.
 
 ## Откат на стоковую прошивку
 
