@@ -1,0 +1,3 @@
+[submodule "vendor/OpenOSC"]
+	path = vendor/OpenOSC
+	url = https://github.com/bve/OpenOSC.git

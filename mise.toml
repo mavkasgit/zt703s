@@ -1,0 +1,31 @@
+[env]
+PYTHONUTF8 = "1"
+PYTHONIOENCODING = "utf-8"
+
+[tasks.setup]
+description = "Подключить SDK (submodule) и git-хуки"
+run = "npm run setup"
+
+[tasks.install]
+description = "То же, что setup: npm-зависимостей нет"
+run = "npm run setup"
+
+[tasks.hooks]
+description = "Включить .githooks (core.hooksPath)"
+run = "npm run hooks:install"
+
+[tasks.build]
+description = "Собрать dist/SHUNT.OPL"
+run = "npm run build"
+
+[tasks.test]
+description = "Собрать плагины во временный каталог и проверить eval"
+run = "npm run test"
+
+[tasks."gate:fast"]
+description = "Статические шаги гейта"
+run = "npm run gate:fast"
+
+[tasks.check]
+description = "Полный гейт проекта"
+run = "npm run gate"

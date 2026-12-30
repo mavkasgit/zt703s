@@ -1,0 +1,19 @@
+{
+  "name": "zt703s",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ZT-703S: OpenOSC v0.24.8 notes and plugins (.OPL)",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22.2"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "hooks:install": "node scripts/hooks-install.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "gate:fast": "node scripts/gate.mjs fast",
+    "gate": "node scripts/gate.mjs"
+  }
+}

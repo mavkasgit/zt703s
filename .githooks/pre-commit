@@ -1,0 +1,3 @@
+#!/bin/sh
+# Read-only local gate: same as `npm run gate`.
+node scripts/gate.mjs
