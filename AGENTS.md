@@ -41,10 +41,10 @@ node vendor/OpenOSC/sdk/plugins/osc-plugin.mjs build vendor/OpenOSC/sdk/plugins/
 ## Architecture
 
 - `plugins/shunt/` — первый плагин: `id: mavkas.shunt`, `source: dc_voltage`, `unit: A`, `decimals: 3`, параметр `Shunt mohm` (100 мОм по умолчанию, 1–1000); формула `I = V / (R/1000)`, нечисловые/неположительные R → `OSC_NAN`.
-- `scripts/gate.mjs` — read-only гейт: шаги `required-files`, `no-ci-config`, `toolchain`, `tests`, `gates-doc`; `fast` — без `tests`. `scripts/gate.test.mjs` собирает плагины во временный каталог и проверяет `eval`.
+- `scripts/gate.mjs` — тонкая обёртка канонического движка (`scripts/gate-engine.mjs`); шаги — `scripts/gate.steps.mjs` (`docs-sync`, `registry-check`, `canon-check`, `required-files`, `no-ci-config`, `toolchain`, `tests`), проверки — `scripts/gate-checks.mjs`; `fast` — без `tests`. `scripts/gate.test.mjs` собирает плагины во временный каталог и проверяет `eval`.
 - `scripts/build.mjs` — сборка `dist/SHUNT.OPL`; `scripts/setup.mjs`, `scripts/hooks-install.mjs` — окружение и хуки.
 - `docs/device/openosc-install.md` — пошаговая установка OpenOSC v0.24.8 на прибор через Recovery (кнопки нажимает человек).
-- `docs/quality/gates.md` — карта шагов гейта (сверяется шагом `gates-doc`).
+- `docs/quality/gates.md` — карта шагов гейта (сверяется шагом `docs-sync`).
 
 ## Critical rules
 
@@ -61,7 +61,7 @@ node vendor/OpenOSC/sdk/plugins/osc-plugin.mjs build vendor/OpenOSC/sdk/plugins/
 - «Готово» = `npm run gate` (или `mise run check`) зелёный **и** изменения закоммичены; pre-commit запускает `node scripts/gate.mjs`, push — без CI (только локально).
 - Docs-only изменения (`.md`): достаточно `mise run docs-lint` из harness или беглой проверки; полный гейт — когда тронуты плагины, скрипты или конфиги.
 - Гейт read-only: сборка в тестах идёт во временный каталог, исходники не меняются.
-- Карта шагов — `docs/quality/gates.md`; новый шаг в `STEPS` требует строки в карте.
+- Карта шагов — `docs/quality/gates.md`; новый шаг в `scripts/gate.steps.mjs` требует строки в карте.
 
 ## Boundaries
 

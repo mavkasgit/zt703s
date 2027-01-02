@@ -1,0 +1,13 @@
+{
+  "project": "zt703s",
+  "stepsModule": "scripts/gate.steps.mjs",
+  "docs": {
+    "gates": "docs/quality/gates.md",
+    "proofs": "none"
+  },
+  "registry": {
+    "tools": "docs/quality/tools.json",
+    "format": "runs-in"
+  },
+  "lock": "scripts/gate-canon.json"
+}

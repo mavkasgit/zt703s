@@ -1,0 +1,17 @@
+{
+  "reviewed": "2027-01-02",
+  "tools": [
+    {
+      "name": "node",
+      "version": ">=22.2",
+      "pinned_in": "package.json",
+      "pinned_as": "node",
+      "runs_in": ["docs-sync", "registry-check", "canon-check", "required-files", "no-ci-config", "toolchain", "tests"],
+      "blocking": true,
+      "reviewed": "2027-01-02",
+      "source": "https://nodejs.org/",
+      "why": "рантайм канонического движка, проверок и тестов гейта",
+      "limitations": "точная версия node не закреплена: package.json engines задаёт минимум >=22.2"
+    }
+  ]
+}

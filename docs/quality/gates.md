@@ -1,16 +1,21 @@
 # Карта защит — zt703s
 
-Один вход: `npm run gate` (`mise run check`). Быстрый ярус: `npm run gate:fast`. Реализация — `scripts/gate.mjs`, read-only (сборка в тестах идёт во временный каталог ОС); CI-воркфлоу не используются (ADR-021 harness), pre-commit запускает `node scripts/gate.mjs`.
+Один вход: `npm run gate` (`mise run check`). Быстрый ярус: `npm run gate:fast`. Реализация —
+канонический движок `scripts/gate-engine.mjs` + шаги `scripts/gate.steps.mjs`, проверки
+`scripts/gate-checks.mjs`; read-only (сборка в тестах идёт во временный каталог ОС).
+CI-воркфлоу не используются (ADR-021 harness), pre-commit запускает `node scripts/gate.mjs`.
 
 <!-- gate-steps:start -->
 
 | Шаг | Ярус | Что ловит | Где ещё живёт | Блокирует | Доказано падает |
 |---|---|---|---|---|---|
+| `docs-sync` | fast | шаг в `STEPS` без строки в этой карте и наоборот | `gate:fast`, `gate` | да | — |
+| `registry-check` | fast | версия в `tools.json` расходится с пином или инструмент без места запуска | `gate:fast`, `gate` | да | — |
+| `canon-check` | fast | канонические копии гейта разошлись с `scripts/gate-canon.json` | `gate:fast`, `gate` | да | — |
 | `required-files` | fast | пропал или опустел обязательный файл проекта, SDK, лицензии или карты | `gate:fast`, `gate`, `pre-commit` | да | удалить или обнулить обязательный файл |
 | `no-ci-config` | fast | в дереве появился CI-конфиг (`.github/workflows`, `.gitlab-ci.yml`, `Jenkinsfile` и т.п.) | `gate:fast`, `gate`, `pre-commit` | да | создать `.github/workflows/ci.yml` |
 | `toolchain` | fast | нет `clang` с целью `wasm32` или `wasm-ld` | `gate:fast`, `gate`, `pre-commit` | да | убрать LLVM или сломать `CLANG` |
 | `tests` | gate | ошибка сборки `shunt`/`pressure` или неверный `eval`/`info` | `npm test`, `npm run build` | да | изменить формулу или параметр плагина |
-| `gates-doc` | fast | шаг из `STEPS` не описан в этой карте | `gate:fast`, `gate`, `pre-commit` | да | убрать строку шага из этой таблицы |
 
 <!-- gate-steps:end -->
 
